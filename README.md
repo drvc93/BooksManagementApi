@@ -269,18 +269,40 @@ curl -X GET "http://localhost:8080/books?pageNumber=1&pageSize=10&title=soledad&
 ### Carga Masiva desde CSV
 
 **Formato del archivo CSV**:
+
+El archivo CSV debe contener las siguientes columnas con encabezados:
+- `isbn`: ISBN del libro (10 o 13 dígitos)
+- `title`: Título del libro
+- `publicationYear`: Año de publicación (número)
+- `authorName`: Nombre del autor
+
+**Ejemplo de archivo CSV** (`books_example_valid_isbn.csv`):
+
 ```csv
 isbn,title,publicationYear,authorName
 9780307474728,Cien Años de Soledad,1967,Gabriel García Márquez
 9788420412146,El Amor en los Tiempos del Cólera,1985,Gabriel García Márquez
+9780062316110,The Alchemist,1988,Paulo Coelho
+9780684801223,The Old Man and the Sea,1952,Ernest Hemingway
+9780143127741,1984,1949,George Orwell
+9780061120084,To Kill a Mockingbird,1960,Harper Lee
+9780141187761,One Hundred Years of Solitude,1967,Gabriel García Márquez
+9780316769488,The Catcher in the Rye,1951,J.D. Salinger
 ```
 
 **Request**:
 ```bash
 curl -X POST "http://localhost:8080/books/masive" \
   -H "Authorization: Bearer <token>" \
-  -F "file=@books.csv"
+  -F "file=@books_example_valid_isbn.csv"
 ```
+
+**Notas importantes**:
+- El archivo debe tener extensión `.csv`
+- Debe incluir la fila de encabezados
+- Si el autor no existe, se creará automáticamente
+- Los ISBN inválidos se omitirán (con un warning en los logs)
+- Los títulos y nombres de autores se normalizan automáticamente
 
 ## 🧪 Ejecutar Pruebas
 
